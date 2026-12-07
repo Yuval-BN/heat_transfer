@@ -11,6 +11,23 @@ QWidget#colorBox2 {
 QWidget#conductor {
     background-color: #888888;
 }
+QPushButton#startStopButton {
+    background-color: #5b8def;
+    color: #ffffff;
+    border: 1px solid #3b6fc1;
+    border-radius: 4px;
+    font-weight: 600;
+}
+QPushButton#startStopButton:hover {
+    background-color: #4d7ed8;
+}
+QPushButton#startStopButton:checked {
+    background-color: #d9534f;
+    border-color: #b8403c;
+}
+QPushButton#startStopButton:pressed {
+    background-color: #3b6fc1;
+}
 QLineEdit#tempDisplay, QLineEdit#tempDisplay2 {
     background-color: #f8f8f8;
     color: #000000;

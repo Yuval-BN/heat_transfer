@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (
     QGridLayout,
     QLabel,
     QLineEdit,
+    QPushButton,
     QSlider,
     QVBoxLayout,
     QWidget,
@@ -138,6 +139,11 @@ class MainWindow(QWidget):
         self.conductor.setObjectName("conductor")
         self.conductor.setFixedSize(120, 16)
 
+        self.start_stop_button = QPushButton("Start")
+        self.start_stop_button.setObjectName("startStopButton")
+        self.start_stop_button.setCheckable(True)
+        self.start_stop_button.setFixedSize(80, 30)
+
         self.slider_2 = QSlider(Qt.Orientation.Vertical)
         self.slider_2.setObjectName("colorSlider2")
         self.slider_2.setRange(0, 200)
@@ -155,6 +161,10 @@ class MainWindow(QWidget):
         center_column.addLayout(conductivity_column)
         center_column.addSpacing(12)
         center_column.addWidget(self.conductor, alignment=Qt.AlignmentFlag.AlignHCenter)
+        center_column.addSpacing(16)
+        center_column.addWidget(
+            self.start_stop_button, alignment=Qt.AlignmentFlag.AlignHCenter
+        )
         center_column.addStretch()
 
         layout.addWidget(self.slider_2, 0, 0, Qt.AlignmentFlag.AlignVCenter)
@@ -179,10 +189,19 @@ class MainWindow(QWidget):
         self.slider_2.valueChanged.connect(self.update_color_2)
         self.update_color_2(0)
 
+        self.start_stop_button.toggled.connect(self.on_start_stop_toggled)
+
         self.timer = QTimer(self)
         self.timer.setInterval(100)
         self.timer.timeout.connect(self.on_timer)
-        self.timer.start()
+
+    def on_start_stop_toggled(self, checked: bool) -> None:
+        if checked:
+            self.start_stop_button.setText("Stop")
+            self.timer.start()
+        else:
+            self.start_stop_button.setText("Start")
+            self.timer.stop()
 
     def update_color(self, value):
         red = int(value * 255 / 200)
