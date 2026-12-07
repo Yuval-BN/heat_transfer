@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QApplication,
@@ -170,65 +172,8 @@ class MainWindow(QWidget):
         self.heat_capacity_input_2.setValue(0.4)
         self.conductivity_input.setValue(1.0)
         
-        self.setStyleSheet("""
-            QWidget#mainWindow {
-                background-color: #eeeeee;
-            }
-            QWidget#colorBox, QWidget#colorBox2 {
-                border: 1px solid #777777;
-                border-radius: 4px;
-            }
-            QWidget#colorBox2 {
-                background-color: rgb(0, 0, 0);
-            }
-            QWidget#conductor {
-                background-color: #888888;
-            }
-            QLineEdit#tempDisplay, QLineEdit#tempDisplay2 {
-                background-color: #f8f8f8;
-                color: #000000;
-                border: 1px solid #b0b0b0;
-                border-radius: 3px;
-                padding: 3px;
-            }
-            QLabel#tempLabel, QLabel#massLabel, QLabel#heatCapacityLabel,
-            QLabel#tempLabel2, QLabel#massLabel2, QLabel#heatCapacityLabel2 {
-                color: #000000;
-                background-color: transparent;
-            }
-            QDoubleSpinBox#massInput, QDoubleSpinBox#heatCapacityInput,
-            QDoubleSpinBox#massInput2, QDoubleSpinBox#heatCapacityInput2,
-            QDoubleSpinBox#conductivityInput {
-                background-color: #f8f8f8;
-                color: #000000;
-                border: 1px solid #b0b0b0;
-                border-radius: 3px;
-                padding: 3px;
-            }
-            QLabel#conductivityLabel {
-                color: #000000;
-                background-color: transparent;
-            }
-            QSlider#colorSlider::groove:vertical,
-            QSlider#colorSlider2::groove:vertical {
-                width: 6px;
-                background-color: #d0d0d0;
-                border-radius: 3px;
-            }
-            QSlider#colorSlider::handle:vertical,
-            QSlider#colorSlider2::handle:vertical {
-                height: 16px;
-                margin: 0 -5px;
-                background-color: #5b8def;
-                border: 1px solid #3b6fc1;
-                border-radius: 8px;
-            }
-            QSlider#colorSlider::add-page:vertical,
-            QSlider#colorSlider2::add-page:vertical {
-                background-color: #9bbcf5;
-                border-radius: 3px;
-            }
-        """)
+        stylesheet_path = Path(__file__).with_name("style.qss")
+        self.setStyleSheet(stylesheet_path.read_text(encoding="utf-8"))
         self.slider.valueChanged.connect(self.update_color)
         self.update_color(0)
 
