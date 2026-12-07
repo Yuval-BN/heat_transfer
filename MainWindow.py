@@ -1,6 +1,5 @@
 from pathlib import Path
-
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
     QApplication,
     QAbstractSpinBox,
@@ -180,6 +179,11 @@ class MainWindow(QWidget):
         self.slider_2.valueChanged.connect(self.update_color_2)
         self.update_color_2(0)
 
+        self.timer = QTimer(self)
+        self.timer.setInterval(100)
+        self.timer.timeout.connect(self.on_timer)
+        self.timer.start()
+
     def update_color(self, value):
         red = int(value * 255 / 200)
         self.color_box.setStyleSheet(f"background-color: rgb({red}, 0, 0);")
@@ -190,7 +194,8 @@ class MainWindow(QWidget):
         self.color_box_2.setStyleSheet(f"background-color: rgb({red}, 0, 0);")
         self.temp_display_2.setText(f"{value} °C")
 
-
+    def on_timer(self):
+        self.slider.setValue(self.slider.value() + 1)
 
 if __name__ == '__main__':
     app = QApplication([])
