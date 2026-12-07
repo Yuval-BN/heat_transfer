@@ -38,7 +38,8 @@ class MainWindow(QWidget):
             QAbstractSpinBox.ButtonSymbols.NoButtons
         )
         self.conductivity_input.setRange(0.01, 10000.0)
-        self.conductivity_input.setFixedSize(65, 26)
+        self.conductivity_input.setSuffix(" J/s°C")
+        self.conductivity_input.setFixedSize(95, 26)
         self.conductivity_label = QLabel("Conductivity")
         self.conductivity_label.setObjectName("conductivityLabel")
 
@@ -56,7 +57,7 @@ class MainWindow(QWidget):
         self.temp_display.setObjectName("tempDisplay")
         self.temp_display.setReadOnly(True)
         self.temp_display.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.temp_display.setFixedSize(65, 26)
+        self.temp_display.setFixedSize(95, 26)
 
         self.temp_label = QLabel("Temp")
         self.temp_label.setObjectName("tempLabel")
@@ -65,7 +66,8 @@ class MainWindow(QWidget):
         self.mass_input.setObjectName("massInput")
         self.mass_input.setButtonSymbols(QAbstractSpinBox.ButtonSymbols.NoButtons)
         self.mass_input.setRange(0.01, 10000.0)
-        self.mass_input.setFixedSize(65, 26)
+        self.mass_input.setSuffix(" kg")
+        self.mass_input.setFixedSize(95, 26)
         self.mass_label = QLabel("Mass")
         self.mass_label.setObjectName("massLabel")
 
@@ -75,7 +77,8 @@ class MainWindow(QWidget):
             QAbstractSpinBox.ButtonSymbols.NoButtons
         )
         self.heat_capacity_input.setRange(0.01, 10000.0)
-        self.heat_capacity_input.setFixedSize(65, 26)
+        self.heat_capacity_input.setSuffix(" J/kg°C")
+        self.heat_capacity_input.setFixedSize(95, 26)
         self.heat_capacity_label = QLabel("Heat Cap.")
         self.heat_capacity_label.setObjectName("heatCapacityLabel")
 
@@ -94,7 +97,7 @@ class MainWindow(QWidget):
         self.temp_display_2.setObjectName("tempDisplay2")
         self.temp_display_2.setReadOnly(True)
         self.temp_display_2.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.temp_display_2.setFixedSize(65, 26)
+        self.temp_display_2.setFixedSize(95, 26)
 
         self.temp_label_2 = QLabel("Temp")
         self.temp_label_2.setObjectName("tempLabel2")
@@ -103,7 +106,8 @@ class MainWindow(QWidget):
         self.mass_input_2.setObjectName("massInput2")
         self.mass_input_2.setButtonSymbols(QAbstractSpinBox.ButtonSymbols.NoButtons)
         self.mass_input_2.setRange(0.01, 10000.0)
-        self.mass_input_2.setFixedSize(65, 26)
+        self.mass_input_2.setSuffix(" kg")
+        self.mass_input_2.setFixedSize(95, 26)
         self.mass_label_2 = QLabel("Mass")
         self.mass_label_2.setObjectName("massLabel2")
 
@@ -113,7 +117,8 @@ class MainWindow(QWidget):
             QAbstractSpinBox.ButtonSymbols.NoButtons
         )
         self.heat_capacity_input_2.setRange(0.01, 10000.0)
-        self.heat_capacity_input_2.setFixedSize(65, 26)
+        self.heat_capacity_input_2.setSuffix(" J/kg°C")
+        self.heat_capacity_input_2.setFixedSize(95, 26)
         self.heat_capacity_label_2 = QLabel("Heat Cap.")
         self.heat_capacity_label_2.setObjectName("heatCapacityLabel2")
 
