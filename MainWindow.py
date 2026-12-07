@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QLineEdit,
     QSlider,
+    QVBoxLayout,
     QWidget,
 )
 
@@ -18,8 +19,10 @@ class MainWindow(QWidget):
 
         layout = QGridLayout(self)
         layout.setContentsMargins(16, 16, 16, 16)
-        layout.setHorizontalSpacing(12)
+        layout.setHorizontalSpacing(0)
         layout.setVerticalSpacing(12)
+        layout.setColumnMinimumWidth(1, 12)
+        layout.setColumnMinimumWidth(5, 12)
 
         self.color_box = QWidget()
         self.color_box.setObjectName("colorBox")
@@ -28,6 +31,26 @@ class MainWindow(QWidget):
         self.color_box_2 = QWidget()
         self.color_box_2.setObjectName("colorBox2")
         self.color_box_2.setFixedSize(100, 200)
+
+        self.conductivity_input = QDoubleSpinBox()
+        self.conductivity_input.setObjectName("conductivityInput")
+        self.conductivity_input.setButtonSymbols(
+            QAbstractSpinBox.ButtonSymbols.NoButtons
+        )
+        self.conductivity_input.setRange(0.01, 10000.0)
+        self.conductivity_input.setFixedSize(65, 26)
+        self.conductivity_label = QLabel("Conductivity")
+        self.conductivity_label.setObjectName("conductivityLabel")
+
+        conductivity_column = QVBoxLayout()
+        conductivity_column.setContentsMargins(0, 0, 0, 0)
+        conductivity_column.setSpacing(4)
+        conductivity_column.addWidget(
+            self.conductivity_label, alignment=Qt.AlignmentFlag.AlignHCenter
+        )
+        conductivity_column.addWidget(
+            self.conductivity_input, alignment=Qt.AlignmentFlag.AlignHCenter
+        )
 
         self.temp_display = QLineEdit()
         self.temp_display.setObjectName("tempDisplay")
@@ -119,21 +142,22 @@ class MainWindow(QWidget):
         self.slider.setRange(0, 200)
         self.slider.setFixedHeight(200)
 
-        layout.addWidget(self.slider_2, 0, 0, Qt.AlignmentFlag.AlignVCenter)
-        layout.addWidget(
-            self.color_box_2, 0, 1, Qt.AlignmentFlag.AlignHCenter
-        )
-        layout.addLayout(left_fields, 1, 1)
-        layout.addWidget(
-            self.conductor,
-            0,
-            2,
-            Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignVCenter,
-        )
-        layout.addWidget(self.color_box, 0, 3, Qt.AlignmentFlag.AlignHCenter)
-        layout.addLayout(right_fields, 1, 3)
-        layout.addWidget(self.slider, 0, 4, Qt.AlignmentFlag.AlignVCenter)
+        center_column = QVBoxLayout()
+        center_column.setContentsMargins(0, 0, 0, 0)
+        center_column.setSpacing(0)
+        center_column.addSpacing(34)
+        center_column.addLayout(conductivity_column)
+        center_column.addSpacing(12)
+        center_column.addWidget(self.conductor, alignment=Qt.AlignmentFlag.AlignHCenter)
+        center_column.addStretch()
 
+        layout.addWidget(self.slider_2, 0, 0, Qt.AlignmentFlag.AlignVCenter)
+        layout.addWidget(self.color_box_2, 0, 2, Qt.AlignmentFlag.AlignRight)
+        layout.addLayout(left_fields, 1, 2)
+        layout.addLayout(center_column, 0, 3)
+        layout.addWidget(self.color_box, 0, 4, Qt.AlignmentFlag.AlignLeft)
+        layout.addLayout(right_fields, 1, 4)
+        layout.addWidget(self.slider, 0, 6, Qt.AlignmentFlag.AlignVCenter)
         self.setStyleSheet("""
             QWidget#mainWindow {
                 background-color: #eeeeee;
@@ -161,12 +185,17 @@ class MainWindow(QWidget):
                 background-color: transparent;
             }
             QDoubleSpinBox#massInput, QDoubleSpinBox#heatCapacityInput,
-            QDoubleSpinBox#massInput2, QDoubleSpinBox#heatCapacityInput2 {
+            QDoubleSpinBox#massInput2, QDoubleSpinBox#heatCapacityInput2,
+            QDoubleSpinBox#conductivityInput {
                 background-color: #f8f8f8;
                 color: #000000;
                 border: 1px solid #b0b0b0;
                 border-radius: 3px;
                 padding: 3px;
+            }
+            QLabel#conductivityLabel {
+                color: #000000;
+                background-color: transparent;
             }
             QSlider#colorSlider::groove:vertical,
             QSlider#colorSlider2::groove:vertical {
