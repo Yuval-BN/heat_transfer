@@ -1,3 +1,4 @@
+from body import Body
 from pathlib import Path
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
@@ -16,6 +17,12 @@ from PySide6.QtWidgets import (
 class MainWindow(QWidget):
     def __init__(self):
         super().__init__()
+
+        self.body1 = None
+        self.body2 = None
+        self.dt = 0.01
+
+
         self.setWindowTitle("Heat Transfer")
         self.setObjectName("mainWindow")
 
@@ -198,11 +205,23 @@ class MainWindow(QWidget):
     def on_start_stop_toggled(self, checked: bool) -> None:
         if checked:
             self.start_stop_button.setText("Stop")
+            self.body1 = Body(
+                self.mass_input_2.value(),
+                self.heat_capacity_input_2.value(),
+                float(self.slider_2.value()),
+            )
+            self.body2 = Body(
+                self.mass_input.value(),
+                self.heat_capacity_input.value(),
+                float(self.slider.value()),
+            )
+            print("Body 1:", vars(self.body1))
+            print("Body 2:", vars(self.body2))
             self.timer.start()
         else:
             self.start_stop_button.setText("Start")
             self.timer.stop()
-
+            
     def update_color(self, value):
         red = int(value * 255 / 200)
         self.color_box.setStyleSheet(f"background-color: rgb({red}, 0, 0);")

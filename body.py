@@ -10,8 +10,3 @@ class Body:
         self.temperature += delta_t
         return self.temperature
 
-
-if __name__ == "__main__":
-    b = Body(100, 0.15, 200)
-    print(b.add_heat(20))
-   
