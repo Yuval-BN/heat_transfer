@@ -158,6 +158,13 @@ class MainWindow(QWidget):
         layout.addWidget(self.color_box, 0, 4, Qt.AlignmentFlag.AlignLeft)
         layout.addLayout(right_fields, 1, 4)
         layout.addWidget(self.slider, 0, 6, Qt.AlignmentFlag.AlignVCenter)
+
+        self.mass_input.setValue(10.0)
+        self.mass_input_2.setValue(10.0)
+        self.heat_capacity_input.setValue(0.4)
+        self.heat_capacity_input_2.setValue(0.4)
+        self.conductivity_input.setValue(1.0)
+        
         self.setStyleSheet("""
             QWidget#mainWindow {
                 background-color: #eeeeee;
