@@ -192,7 +192,7 @@ class MainWindow(QWidget):
         self.start_stop_button.toggled.connect(self.on_start_stop_toggled)
 
         self.timer = QTimer(self)
-        self.timer.setInterval(100)
+        self.timer.setInterval(10)
         self.timer.timeout.connect(self.on_timer)
 
     def on_start_stop_toggled(self, checked: bool) -> None:
