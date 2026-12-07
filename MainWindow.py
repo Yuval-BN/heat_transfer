@@ -191,10 +191,21 @@ class MainWindow(QWidget):
         self.slider.valueChanged.connect(self.update_color)
         self.update_color(0)
 
+        self.slider_2.valueChanged.connect(self.update_color_2)
+        self.update_color_2(0)
+
     def update_color(self, value):
         red = int(value * 255 / 200)
         self.color_box.setStyleSheet(f"background-color: rgb({red}, 0, 0);")
         self.temp_display.setText(f"{value} °C")
+
+    def update_color_2(self, value):
+        red = int(value * 255 / 200)
+        self.color_box_2.setStyleSheet(f"background-color: rgb({red}, 0, 0);")
+        self.temp_display_2.setText(f"{value} °C")
+
+
+
 if __name__ == '__main__':
     app = QApplication([])
     window = MainWindow()
