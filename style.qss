@@ -1,6 +1,46 @@
 QWidget#mainWindow {
     background-color: #eeeeee;
 }
+QWidget#graphWindow {
+    background-color: #eeeeee;
+}
+QComboBox {
+    background-color: #f8f8f8;
+    color: #000000;
+    border: 1px solid #b0b0b0;
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+QComboBox::drop-down {
+    border: 0;
+    width: 20px;
+}
+
+QComboBox::drop-down {
+    border: 0;
+    width: 20px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #f8f8f8;
+    color: #000000;
+    selection-background-color: #5b8def;
+    selection-color: #ffffff;
+}
+
+QPushButton {
+    background-color: #f8f8f8;
+    color: #000000;
+    border: 1px solid #b0b0b0;
+    border-radius: 4px;
+    padding: 6px 12px;
+}
+QPushButton:hover {
+    background-color: #e2e2e2;
+}
+QPushButton:pressed {
+    background-color: #d0d0d0;
+}
 QWidget#colorBox, QWidget#colorBox2 {
     border: 1px solid #777777;
     border-radius: 4px;

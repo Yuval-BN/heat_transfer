@@ -215,13 +215,12 @@ class MainWindow(QWidget):
                 self.heat_capacity_input.value(),
                 float(self.slider.value()),
             )
-            print("Body 1:", vars(self.body1))
-            print("Body 2:", vars(self.body2))
+          
             self.timer.start()
         else:
             self.start_stop_button.setText("Start")
             self.timer.stop()
-            
+
     def update_color(self, value):
         red = int(value * 255 / 200)
         self.color_box.setStyleSheet(f"background-color: rgb({red}, 0, 0);")
@@ -233,7 +232,21 @@ class MainWindow(QWidget):
         self.temp_display_2.setText(f"{value} °C")
 
     def on_timer(self):
-        self.slider.setValue(self.slider.value() + 1)
+        k = self.conductivity_input.value()
+        I1 = k * (self.body2.temperature - self.body1.temperature)
+        I2 = k * (self.body1.temperature - self.body2.temperature)
+
+        Q1 = I1 * self.dt
+        Q2 = I2 * self.dt
+
+        T1 = self.body1.add_heat(Q1)
+        T2 = self.body2.add_heat(Q2)
+
+        self.slider_2.setValue(round(T1))
+        self.temp_display_2.setText(f"{T1:.2f} °C")
+
+        self.slider.setValue(round(T2))
+        self.temp_display.setText(f"{T2:.2f} °C")
 
 if __name__ == '__main__':
     app = QApplication([])
