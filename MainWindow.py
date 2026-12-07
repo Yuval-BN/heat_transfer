@@ -11,24 +11,23 @@ class MainWindow(QWidget):
         layout.setContentsMargins(16, 16, 16, 16)
         layout.setSpacing(12)
 
-        color_box = QWidget()
-        color_box.setObjectName("colorBox")
-        color_box.setFixedSize(100, 300)
+        self.color_box = QWidget()
+        self.color_box.setObjectName("colorBox")
+        self.color_box.setFixedSize(100, 200)
 
-        slider = QSlider(Qt.Orientation.Vertical)
-        slider.setObjectName("colorSlider")
-        slider.setRange(0, 100)
-        slider.setFixedHeight(100)
+        self.slider = QSlider(Qt.Orientation.Vertical)
+        self.slider.setObjectName("colorSlider")
+        self.slider.setRange(0, 100)
+        self.slider.setFixedHeight(200)
 
-        layout.addWidget(color_box)
-        layout.addWidget(slider)
+        layout.addWidget(self.color_box)
+        layout.addWidget(self.slider)
 
         self.setStyleSheet("""
             QWidget#mainWindow {
                 background-color: #eeeeee;
             }
             QWidget#colorBox {
-                background-color: rgb(255, 0, 0);
                 border: 1px solid #777777;
                 border-radius: 4px;
             }
@@ -49,7 +48,12 @@ class MainWindow(QWidget):
                 border-radius: 3px;
             }
         """)
+        self.slider.valueChanged.connect(self.update_color)
+        self.update_color(0)
 
+    def update_color(self, value):
+        red = int(value * 255 / 100)
+        self.color_box.setStyleSheet(f"background-color: rgb({red}, 0, 0);")
 
 if __name__ == '__main__':
     app = QApplication([])
