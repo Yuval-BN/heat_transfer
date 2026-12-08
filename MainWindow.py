@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
     QSlider,
     QVBoxLayout,
     QWidget,
+    QMessageBox,
 )
 
 class MainWindow(QWidget):
@@ -290,6 +291,14 @@ class MainWindow(QWidget):
 
         self.slider.setValue(round(T2))
         self.temp_display.setText(f"{T2:.2f} °C")
+
+        if abs(T1 - T2) < 0.01:
+            self.start_stop_button.setChecked(False)
+            QMessageBox.information(
+                self,
+                "Thermal Equilibrium",
+                f"The system reached thermal equilibrium at {T1:.2f} °C.",
+            )
 
 if __name__ == '__main__':
     app = QApplication([])
