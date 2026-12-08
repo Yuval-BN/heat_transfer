@@ -22,6 +22,10 @@ class MainWindow(QWidget):
         self.body1 = None
         self.body2 = None
         self.dt = 0.01
+        self.counter = 0
+        self.time_list = []
+        self.body1_temperatures = []
+        self.body2_temperatures = []
 
         self.graph_window = GraphWindow(self)
 
@@ -230,8 +234,13 @@ class MainWindow(QWidget):
                 self.heat_capacity_input.value(),
                 float(self.slider.value()),
             )
-          
+
+            self.counter = 0
+            self.time_list = []
+            self.body1_temperatures = []
+            self.body2_temperatures = []
             self.timer.start()
+
         else:
             self.start_stop_button.setText("Start")
             self.timer.stop()
@@ -247,6 +256,10 @@ class MainWindow(QWidget):
         self.temp_display_2.setText(f"{value} °C")
 
     def on_timer(self):
+        self.time_list.append(self.counter * self.dt)
+        self.body1_temperatures.append(self.body1.temperature)
+        self.body2_temperatures.append(self.body2.temperature)
+        self.counter += 1
         k = self.conductivity_input.value()
         I1 = k * (self.body2.temperature - self.body1.temperature)
         I2 = k * (self.body1.temperature - self.body2.temperature)
