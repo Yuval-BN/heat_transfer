@@ -59,17 +59,14 @@ class GraphWindow(QWidget):
         self.clear_button.clicked.connect(self.clear_all)
 
     def plot_temperature(self):
-        self.ax.clear()
-        self.ax.set_facecolor("#f8f8f8")
-        time = np.linspace(0, 10, 200)
-        self.ax.plot(
-            time,
-            np.sin(time),
-            label=self.body_selector.currentText(),
-        )
-        self.ax.set_xlabel("Time (s)")
-        self.ax.set_ylabel("Temperature (°C)")
-        self.ax.grid(True)
+        selected = self.body_selector.currentText()
+
+        if selected == "Body 1":
+            temps = self.main_window.body1_temperatures
+        else:
+            temps = self.main_window.body2_temperatures
+
+        self.ax.plot(self.main_window.time_list, temps, label=selected)
         self.ax.legend()
         self.canvas.draw()
 
