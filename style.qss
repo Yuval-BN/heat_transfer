@@ -112,3 +112,23 @@ QSlider#colorSlider2::add-page:vertical {
     background-color: #9bbcf5;
     border-radius: 3px;
 }
+
+QLabel#materialLabel, QLabel#materialLabel2 {
+    color: #000000;
+    background-color: transparent;
+}
+
+QComboBox#materialSelector, QComboBox#materialSelector2 {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #999999;
+    padding: 2px 6px;
+}
+
+QComboBox#materialSelector QAbstractItemView,
+QComboBox#materialSelector2 QAbstractItemView {
+    background-color: #ffffff;
+    color: #000000;
+    selection-background-color: #d0d0d0;
+    selection-color: #000000;
+}

@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
     QAbstractSpinBox,
     QDoubleSpinBox,
     QGridLayout,
+    QComboBox,
     QLabel,
     QLineEdit,
     QPushButton,
@@ -101,6 +102,28 @@ class MainWindow(QWidget):
         self.heat_capacity_label = QLabel("Heat Cap.")
         self.heat_capacity_label.setObjectName("heatCapacityLabel")
 
+        self.materials = {
+            "Custom": None,
+            "Copper": 385.0,
+            "Iron": 450.0,
+            "Aluminum": 900.0,
+            "Water": 4184.0,
+            }
+        
+        self.material_selector = QComboBox()
+        self.material_selector.setObjectName("materialSelector")
+        self.material_selector.addItems(self.materials.keys())
+        self.material_selector.setFixedSize(95, 26)
+        self.material_label = QLabel("Material")
+        self.material_label.setObjectName("materialLabel")
+        
+        self.material_selector_2 = QComboBox()
+        self.material_selector_2.setObjectName("materialSelector2")
+        self.material_selector_2.addItems(self.materials.keys())
+        self.material_selector_2.setFixedSize(95, 26)
+        self.material_label_2 = QLabel("Material")
+        self.material_label_2.setObjectName("materialLabel2")
+
         right_fields = QGridLayout()
         right_fields.setContentsMargins(0, 0, 0, 0)
         right_fields.setHorizontalSpacing(6)
@@ -111,6 +134,8 @@ class MainWindow(QWidget):
         right_fields.addWidget(self.mass_label, 1, 1)
         right_fields.addWidget(self.heat_capacity_input, 2, 0)
         right_fields.addWidget(self.heat_capacity_label, 2, 1)
+        right_fields.addWidget(self.material_selector, 3, 0)
+        right_fields.addWidget(self.material_label, 3, 1)
 
         self.temp_display_2 = QLineEdit()
         self.temp_display_2.setObjectName("tempDisplay2")
@@ -141,6 +166,7 @@ class MainWindow(QWidget):
         self.heat_capacity_label_2 = QLabel("Heat Cap.")
         self.heat_capacity_label_2.setObjectName("heatCapacityLabel2")
 
+
         left_fields = QGridLayout()
         left_fields.setContentsMargins(0, 0, 0, 0)
         left_fields.setHorizontalSpacing(6)
@@ -151,6 +177,8 @@ class MainWindow(QWidget):
         left_fields.addWidget(self.mass_input_2, 1, 1)
         left_fields.addWidget(self.heat_capacity_label_2, 2, 0)
         left_fields.addWidget(self.heat_capacity_input_2, 2, 1)
+        left_fields.addWidget(self.material_label_2, 3, 0)
+        left_fields.addWidget(self.material_selector_2, 3, 1)
 
         self.conductor = QWidget()
         self.conductor.setObjectName("conductor")
@@ -168,6 +196,9 @@ class MainWindow(QWidget):
         self.about_button = QPushButton("About")
         self.about_button.setObjectName("aboutButton")
         self.about_button.setFixedSize(80, 30)
+        self.reset_button = QPushButton("Reset")
+        self.reset_button.setObjectName("resetButton")
+        self.reset_button.setFixedSize(80, 30)
 
         self.slider_2 = QSlider(Qt.Orientation.Vertical)
         self.slider_2.setObjectName("colorSlider2")
@@ -198,6 +229,10 @@ class MainWindow(QWidget):
         center_column.addWidget(
             self.about_button, alignment=Qt.AlignmentFlag.AlignHCenter
         )
+        center_column.addSpacing(12)
+        center_column.addWidget(
+            self.reset_button, alignment=Qt.AlignmentFlag.AlignHCenter
+        )
         center_column.addStretch()
 
         layout.addWidget(self.slider_2, 0, 0, Qt.AlignmentFlag.AlignVCenter)
@@ -225,6 +260,12 @@ class MainWindow(QWidget):
         self.start_stop_button.toggled.connect(self.on_start_stop_toggled)
         self.open_graph_button.clicked.connect(self.open_graph_window)
         self.about_button.clicked.connect(self.open_about_window)
+
+        self.material_selector_2.currentTextChanged.connect(self.on_material_2_changed)
+        self.material_selector.currentTextChanged.connect(self.on_material_changed)
+        self.heat_capacity_input_2.editingFinished.connect(self.set_material_2_custom)
+        self.heat_capacity_input.editingFinished.connect(self.set_material_custom)
+        self.reset_button.clicked.connect(self.reset_simulation)
 
         self.timer = QTimer(self)
         self.timer.setInterval(10)
@@ -299,6 +340,44 @@ class MainWindow(QWidget):
                 "Thermal Equilibrium",
                 f"The system reached thermal equilibrium at {T1:.2f} °C.",
             )
+
+    def on_material_changed(self, material_name: str) -> None:
+        cp = self.materials.get(material_name)
+        if cp is not None:
+            self.heat_capacity_input.setValue(cp)
+
+    def on_material_2_changed(self, material_name: str) -> None:
+        cp = self.materials.get(material_name)
+        if cp is not None:
+            self.heat_capacity_input_2.setValue(cp)
+
+    def set_material_custom(self) -> None:
+        self.material_selector.setCurrentText("Custom")
+
+    def set_material_2_custom(self) -> None:
+        self.material_selector_2.setCurrentText("Custom")
+
+    def reset_simulation(self) -> None:
+        self.start_stop_button.setChecked(False)
+
+        self.slider_2.setValue(0)
+        self.slider.setValue(0)
+
+        self.mass_input_2.setValue(10.0)
+        self.mass_input.setValue(10.0)
+        self.material_selector_2.setCurrentText("Custom")
+        self.material_selector.setCurrentText("Custom")
+        self.heat_capacity_input_2.setValue(0.4)
+        self.heat_capacity_input.setValue(0.4)
+        self.conductivity_input.setValue(1.0)
+
+        self.body1 = None
+        self.body2 = None
+        self.counter = 0
+        self.time_list = []
+        self.body1_temperatures = []
+        self.body2_temperatures = []
+        self.graph_window.clear_all()
 
 if __name__ == '__main__':
     app = QApplication([])
