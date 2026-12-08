@@ -1,4 +1,5 @@
 from body import Body
+from About import AboutWindow
 from GraphWindow import GraphWindow
 from pathlib import Path
 from PySide6.QtCore import Qt, QTimer
@@ -28,6 +29,7 @@ class MainWindow(QWidget):
         self.body2_temperatures = []
 
         self.graph_window = GraphWindow(self)
+        self.about_window = AboutWindow()
 
 
         self.setWindowTitle("Heat Transfer")
@@ -162,6 +164,10 @@ class MainWindow(QWidget):
         self.open_graph_button.setObjectName("openGraphButton")
         self.open_graph_button.setFixedSize(80, 30)
 
+        self.about_button = QPushButton("About")
+        self.about_button.setObjectName("aboutButton")
+        self.about_button.setFixedSize(80, 30)
+
         self.slider_2 = QSlider(Qt.Orientation.Vertical)
         self.slider_2.setObjectName("colorSlider2")
         self.slider_2.setRange(0, 200)
@@ -186,6 +192,10 @@ class MainWindow(QWidget):
         center_column.addSpacing(12)
         center_column.addWidget(
             self.open_graph_button, alignment=Qt.AlignmentFlag.AlignHCenter
+        )
+        center_column.addSpacing(12)
+        center_column.addWidget(
+            self.about_button, alignment=Qt.AlignmentFlag.AlignHCenter
         )
         center_column.addStretch()
 
@@ -213,6 +223,7 @@ class MainWindow(QWidget):
 
         self.start_stop_button.toggled.connect(self.on_start_stop_toggled)
         self.open_graph_button.clicked.connect(self.open_graph_window)
+        self.about_button.clicked.connect(self.open_about_window)
 
         self.timer = QTimer(self)
         self.timer.setInterval(10)
@@ -220,6 +231,10 @@ class MainWindow(QWidget):
 
     def open_graph_window(self):
         self.graph_window.show()
+
+    def open_about_window(self):
+        self.about_window.show()
+        self.about_window.raise_()
 
     def on_start_stop_toggled(self, checked: bool) -> None:
         if checked:
